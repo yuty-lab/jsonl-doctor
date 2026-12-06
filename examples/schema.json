@@ -1,0 +1,1 @@
+{"required":["id","text","label"],"types":{"id":"int","label":"str","text":"str"}}

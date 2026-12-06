@@ -1,0 +1,99 @@
+$ ./jsonl-doctor check examples/sample.jsonl
+File: examples/sample.jsonl
+Total lines: 11  Blank: 1  Valid: 8  Bad: 2
+  line 6: Expecting ',' delimiter: line 1 column 78 (char 77)
+  line 7: Unterminated string starting at: line 1 column 19 (char 18)
+Result: FAIL
+exit code: 1
+
+$ ./jsonl-doctor schema examples/sample.jsonl --spec examples/schema.json
+File: examples/sample.jsonl
+Records checked: 8  Skipped (non-object): 0
+Violations: 4
+  line 6: invalid JSON: Expecting ',' delimiter: line 1 column 78 (char 77)
+  line 7: invalid JSON: Unterminated string starting at: line 1 column 19 (char 18)
+  line 8, field 'text': missing required field
+  line 9, field 'id': expected int, got str
+Result: FAIL
+exit code: 1
+
+$ ./jsonl-doctor schema examples/sample.jsonl --infer
+{
+  "required": [
+    "id",
+    "label"
+  ],
+  "types": {
+    "id": "any",
+    "text": "str",
+    "label": "str"
+  },
+  "field_stats": {
+    "id": {
+      "type": "any",
+      "present_in": 8,
+      "occurrence_rate": 1.0
+    },
+    "text": {
+      "type": "str",
+      "present_in": 7,
+      "occurrence_rate": 0.875
+    },
+    "label": {
+      "type": "str",
+      "present_in": 8,
+      "occurrence_rate": 1.0
+    }
+  },
+  "records_seen": 8
+}
+exit code: 0
+
+$ ./jsonl-doctor dupes examples/sample.jsonl
+File: examples/sample.jsonl
+Records scanned: 10
+Exact duplicate groups: 1
+  lines 2, 5 (2 copies)
+Near-duplicate pairs: 3
+  lines 1 & 4: similarity 0.95
+  lines 2 & 11: similarity 0.91
+  lines 5 & 11: similarity 0.91
+Result: FAIL
+exit code: 1
+
+$ ./jsonl-doctor stats examples/sample.jsonl
+File: examples/sample.jsonl
+Size: 1138 bytes
+Lines: 11 total, 1 blank, 8 parsed, 2 bad
+Field frequency (top-level keys):
+  id: 8
+  label: 8
+  text: 7
+Line length (chars): min 32, max 158, avg 112.7
+Result: FAIL
+exit code: 1
+
+$ ./jsonl-doctor report examples/sample.jsonl --spec examples/schema.json
+File: examples/sample.jsonl  (1138 bytes)
+[check]  11 lines: 8 valid, 2 bad, 1 blank
+           line 6: Expecting ',' delimiter: line 1 column 78 (char 77)
+           line 7: Unterminated string starting at: line 1 column 19 (char 18)
+[schema] 8 records checked, 4 violations
+           line 6: invalid JSON: Expecting ',' delimiter: line 1 column 78 (char 77)
+           line 7: invalid JSON: Unterminated string starting at: line 1 column 19 (char 18)
+           line 8, field 'text': missing required field
+           line 9, field 'id': expected int, got str
+[dupes]  10 records: 1 exact groups, 3 near-duplicate pairs
+           exact: lines 2, 5 (2 copies)
+           near: lines 1 & 4, similarity 0.95
+           near: lines 2 & 11, similarity 0.91
+           near: lines 5 & 11, similarity 0.91
+[stats]  fields: id x8, label x8, text x7
+           line length (chars): min 32, max 158, avg 112.7
+Verdict:
+  check   FAIL
+  schema  FAIL
+  dupes   FAIL
+  stats   PASS
+  OVERALL FAIL
+exit code: 1

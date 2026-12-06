@@ -1,0 +1,160 @@
+$ ./jsonl-doctor contaminate examples/train.jsonl --benchmark examples/eval.jsonl --train-field question --eval-field question
+Dataset: examples/train.jsonl (3 records, 0 skipped)
+Benchmarks: examples/eval.jsonl (3 records, 0 skipped)
+Fields: train=question  eval=question
+Exact matches: 1
+  dataset line 1 ~ examples/eval.jsonl line 1: similarity 1.00
+Normalized matches: 0
+Fragment matches: 1
+  dataset line 2 ~ examples/eval.jsonl line 2: coverage 0.91
+Near matches (warning only): 0
+Contaminated dataset lines: 2  Warning-only lines: 0
+Verdict: FAIL
+exit=1
+
+$ ./jsonl-doctor contaminate tests/fixtures/contam-train.jsonl --benchmark tests/fixtures/contam-eval.jsonl --train-field question --eval-field question
+Dataset: tests/fixtures/contam-train.jsonl (6 records, 0 skipped)
+Benchmarks: tests/fixtures/contam-eval.jsonl (5 records, 0 skipped)
+Fields: train=question  eval=question
+Exact matches: 1
+  dataset line 1 ~ tests/fixtures/contam-eval.jsonl line 1: similarity 1.00
+Normalized matches: 0
+Fragment matches: 2
+  dataset line 2 ~ tests/fixtures/contam-eval.jsonl line 2: coverage 0.93
+  dataset line 5 ~ tests/fixtures/contam-eval.jsonl line 5: coverage 1.00
+Near matches (warning only): 1
+  dataset line 2 ~ tests/fixtures/contam-eval.jsonl line 2: similarity 0.92
+Contaminated dataset lines: 3  Warning-only lines: 0
+Verdict: FAIL
+exit=1
+
+$ ./jsonl-doctor contaminate examples/train-clean.jsonl --benchmark examples/eval.jsonl --train-field question --eval-field question
+Dataset: examples/train-clean.jsonl (2 records, 0 skipped)
+Benchmarks: examples/eval.jsonl (3 records, 0 skipped)
+Fields: train=question  eval=question
+Exact matches: 0
+Normalized matches: 0
+Fragment matches: 0
+Near matches (warning only): 0
+Contaminated dataset lines: 0  Warning-only lines: 0
+Verdict: PASS
+exit=0
+
+$ ./jsonl-doctor secrets examples/secrets.jsonl
+File: examples/secrets.jsonl
+Lines scanned: 7
+Findings: 5
+  aws_access_key: 1
+  generic_credential_assignment: 1
+  github_token: 1
+  openai_key: 1
+  private_key_header: 1
+  line 2, field 'config': openai_key
+  line 3, field 'note': aws_access_key
+  line 4, field 'token': github_token
+  line 5, field 'key_material': private_key_header
+  line 6, field 'db': generic_credential_assignment
+Result: FAIL
+exit=1
+
+$ ./jsonl-doctor dupes examples/sample.jsonl --field text
+File: examples/sample.jsonl
+Field: text (fingerprinting this field's text only)
+Records scanned: 7
+Skipped lines: 3 (field missing or not a string)
+Exact duplicate groups: 2
+  lines 1, 4 (2 copies)
+  lines 2, 5 (2 copies)
+Near-duplicate pairs: 0
+Result: FAIL
+exit=1
+
+$ ./jsonl-doctor dupes tests/fixtures/cjk-emoji.jsonl --threshold 0.8
+File: tests/fixtures/cjk-emoji.jsonl
+Records scanned: 3
+Exact duplicate groups: 0
+Near-duplicate pairs: 1
+  lines 1 & 2: similarity 0.86
+Result: FAIL
+exit=1
+
+$ ./jsonl-doctor report examples/sample.jsonl --spec examples/schema.json --manifest /tmp/jd-manifest1.json
+File: examples/sample.jsonl  (1138 bytes)
+[check]  11 lines: 8 valid, 2 bad, 1 blank
+           line 6: Expecting ',' delimiter: line 1 column 78 (char 77)
+           line 7: Unterminated string starting at: line 1 column 19 (char 18)
+[schema] 8 records checked, 4 violations
+           line 6: invalid JSON: Expecting ',' delimiter: line 1 column 78 (char 77)
+           line 7: invalid JSON: Unterminated string starting at: line 1 column 19 (char 18)
+           line 8, field 'text': missing required field
+           line 9, field 'id': expected int, got str
+[dupes]  10 records: 1 exact groups, 3 near-duplicate pairs
+           exact: lines 2, 5 (2 copies)
+           near: lines 1 & 4, similarity 0.95
+           near: lines 2 & 11, similarity 0.91
+           near: lines 5 & 11, similarity 0.91
+[stats]  fields: id x8, label x8, text x7
+           line length (chars): min 32, max 158, avg 112.7
+Verdict:
+  check   FAIL
+  schema  FAIL
+  dupes   FAIL
+  stats   PASS
+  OVERALL FAIL
+Manifest written to /tmp/jd-manifest1.json
+exit=1
+$ cat /tmp/jd-manifest1.json
+{
+  "manifest_version": 1,
+  "tool": "jsonl-doctor",
+  "tool_version": "0.2.0",
+  "generated_at": "2026-12-06T17:00:54Z",
+  "file": {
+    "path": "examples/sample.jsonl",
+    "sha256": "86844cdbcf669b23e1c48ec0769c8a9c3e90abf6ea2e87515f6a09c0e14e1eb3",
+    "bytes": 1138
+  },
+  "spec": {
+    "path": "examples/schema.json",
+    "sha256": "6a9535e4edfc8afd85cfd76adbd31a91c6278b1dfa95bd03026b6cdb60efe168"
+  },
+  "policy": {
+    "command": "report",
+    "threshold": 0.9,
+    "tokenize": "auto",
+    "strict": false,
+    "spec_sha256": "6a9535e4edfc8afd85cfd76adbd31a91c6278b1dfa95bd03026b6cdb60efe168"
+  },
+  "policy_sha256": "e052ae0e43b8619f2a9665a58c2d9c07f86fd5326af2be537f8ff8dafa3be06e",
+  "counts": {
+    "total_lines": 11,
+    "valid_lines": 8,
+    "bad_lines": 2,
+    "records": 10,
+    "schema_violations": 4
+  },
+  "sections": {
+    "check": "FAIL",
+    "schema": "FAIL",
+    "dupes": "FAIL",
+    "stats": "PASS"
+  },
+  "verdict": "FAIL",
+  "complete": true
+}
+$ ./jsonl-doctor report examples/sample.jsonl --spec examples/schema.json --manifest /tmp/jd-manifest2.json (same input, same policy)
+exit=1
+$ python3 -c "compare file hash / verdict / policy fingerprint of the two manifests"
+file.sha256 equal: True
+verdict equal: True | policy_sha256 equal: True
+$ sed -i "s/\"id\": 1,/\"id\": 9,/" /tmp/sample-copy.jsonl   # one byte changed in a copy
+$ ./jsonl-doctor report /tmp/sample-copy.jsonl --manifest /tmp/jd-manifest3.json
+file.sha256 changed: True
+
+$ python3 -m jsonl_doctor check examples/sample.jsonl
+File: examples/sample.jsonl
+Total lines: 11  Blank: 1  Valid: 8  Bad: 2
+  line 6: Expecting ',' delimiter: line 1 column 78 (char 77)
+  line 7: Unterminated string starting at: line 1 column 19 (char 18)
+Result: FAIL
+exit=1

@@ -1,0 +1,11 @@
+{"id": 1, "text": "The quick brown fox jumps over the lazy dog near the river bank while the morning sun rises over the quiet green hills", "label": "animal"}
+{"id": 2, "text": "Machine learning models need clean and diverse training data to perform well in real world production systems", "label": "tech"}
+
+{"id": 3, "text": "The quick brown fox jumps over the lazy dog near the river bank while the morning sun rises over the quiet green hills", "label": "animal"}
+{"id": 2, "text": "Machine learning models need clean and diverse training data to perform well in real world production systems", "label": "tech"}
+{"id": 6, "text": "This line is missing its closing brace", "label": "broken"
+{"id": 7, "text": "This line was cut off in the middle of a stri
+{"id": 8, "label": "incomplete"}
+{"id": "nine", "text": "The id on this record is a string instead of an integer", "label": "type-error"}
+{"id": 10, "text": "A perfectly ordinary record with nothing wrong at all", "label": "misc"}
+{"id": 11, "text": "Machine learning models need clean and diverse training data to perform best in real world production systems", "label": "tech"}

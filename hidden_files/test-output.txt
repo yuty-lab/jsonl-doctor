@@ -1,0 +1,30 @@
+test_bad_lines_reported_with_line_numbers (test_jsonl_doctor.CheckTests.test_bad_lines_reported_with_line_numbers) ... ok
+test_blank_lines_counted_not_flagged (test_jsonl_doctor.CheckTests.test_blank_lines_counted_not_flagged) ... ok
+test_clean_file_is_ok (test_jsonl_doctor.CheckTests.test_clean_file_is_ok) ... ok
+test_check_exit_codes (test_jsonl_doctor.CliTests.test_check_exit_codes) ... ok
+test_json_output_mode (test_jsonl_doctor.CliTests.test_json_output_mode) ... ok
+test_missing_file_exit_code_2 (test_jsonl_doctor.CliTests.test_missing_file_exit_code_2) ... ok
+test_report_exit_codes (test_jsonl_doctor.CliTests.test_report_exit_codes) ... ok
+test_schema_infer_exit_code (test_jsonl_doctor.CliTests.test_schema_infer_exit_code) ... ok
+test_schema_without_spec_or_infer_is_error (test_jsonl_doctor.CliTests.test_schema_without_spec_or_infer_is_error) ... ok
+test_distinct_records_are_clean (test_jsonl_doctor.DupesTests.test_distinct_records_are_clean) ... ok
+test_exact_duplicates_ignore_key_order (test_jsonl_doctor.DupesTests.test_exact_duplicates_ignore_key_order) ... ok
+test_near_duplicates_detected (test_jsonl_doctor.DupesTests.test_near_duplicates_detected) ... ok
+test_inferred_spec_validates_its_own_file (test_jsonl_doctor.InferTests.test_inferred_spec_validates_its_own_file) ... ok
+test_infers_types_required_and_rates (test_jsonl_doctor.InferTests.test_infers_types_required_and_rates) ... ok
+test_bad_json_fails (test_jsonl_doctor.ReportTests.test_bad_json_fails) ... ok
+test_clean_file_passes (test_jsonl_doctor.ReportTests.test_clean_file_passes) ... ok
+test_near_dupes_only_warns (test_jsonl_doctor.ReportTests.test_near_dupes_only_warns) ... ok
+test_report_matches_standalone_checks (test_jsonl_doctor.ReportTests.test_report_matches_standalone_checks) ... ok
+test_bool_is_not_an_int (test_jsonl_doctor.SchemaTests.test_bool_is_not_an_int) ... ok
+test_conforming_records_pass (test_jsonl_doctor.SchemaTests.test_conforming_records_pass) ... ok
+test_missing_field_and_wrong_type_flagged (test_jsonl_doctor.SchemaTests.test_missing_field_and_wrong_type_flagged) ... ok
+test_non_object_line_flagged (test_jsonl_doctor.SchemaTests.test_non_object_line_flagged) ... ok
+test_identical_texts_have_similarity_one (test_jsonl_doctor.SimHashTests.test_identical_texts_have_similarity_one) ... ok
+test_similar_texts_score_higher_than_unrelated (test_jsonl_doctor.SimHashTests.test_similar_texts_score_higher_than_unrelated) ... ok
+test_stats_counts_fields_and_lengths (test_jsonl_doctor.StatsTests.test_stats_counts_fields_and_lengths) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.016s
+
+OK
